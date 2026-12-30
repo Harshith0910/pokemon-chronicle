@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PokéChronicle: Interactive Neo-Brutalist Pokémon timeline, films, manga vault, live 1,028 National Pokédex, and 60,000-particle WebGL2 3D Poké Ball." />
+  <title>POKÉCHRONICLE — 60K Particle Stage &amp; Complete 1,028 Pokédex</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <!-- Always-Moving Vibrant Comic/Anime Dynamic Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="halftone-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Floating Pill-Shaped Navigation Bar -->
+  <header class="pill-nav-shell">
+    <nav class="pill-nav" aria-label="Main navigation">
+      <a href="#home" class="brand-pill" aria-label="PokéChronicle Home">
+        <span class="brand-ball" aria-hidden="true"></span>
+        <span class="brand-text-word">POKÉCHRONICLE</span>
+      </a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <div class="nav-tabs" id="navTabs">
+        <span class="nav-glide" id="navGlide" aria-hidden="true"></span>
+        <a href="#home" class="nav-link active">HOME</a>
+        <a href="#chronicle" class="nav-link">CHRONICLE</a>
+        <a href="#vault" class="nav-link">VAULT</a>
+        <a href="#pokedex" class="nav-link">POKÉDEX</a>
+      </div>
+      <div class="search-slot">
+        <div class="search-pill" id="searchPill">
+          <button type="button" class="search-trigger" id="searchTrigger" aria-label="Open quick search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+          </button>
+          <input type="search" id="globalSearchInput" class="global-search-input" placeholder="Search 1,028, films, arcs… (/)" aria-label="Global search" />
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">×</button>
+        </div>
+        <div class="search-drop" id="searchDrop" role="listbox"></div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         SECTION 01: HOME — HERO SHOWCASE & 60,000-PARTICLE 3D POKÉ BALL
+         ================================================================ -->
+    <section class="section-band hero" id="home">
+      <div class="hero-left">
+        <div class="comic-kicker"><span class="kicker-dot" aria-hidden="true"></span> VERIFIED ARCHIVE • UPDATED DEC 2026</div>
+        <h1 class="hero-title">
+          <span class="red">POKÉMON</span><br />
+          <span class="blue">CHRONICLE</span>
+        </h1>
+        <p class="hero-sub">
+          Every major anime season, theatrical movie, <em>Pokémon Adventures</em> arc, in-universe myth, and all 1,025 released Pokémon (+ 3 Gen X starters revealed in 2026), anchored by a <strong>custom particle Poké Ball</strong>.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-chip" style="background:var(--yellow);--rot:-1.6deg;--delay:0s"><strong>29</strong><small>Seasons</small></div>
+          <div class="stat-chip" style="background:var(--cyan);--rot:1.2deg;--delay:0.6s"><strong>25</strong><small>Films</small></div>
+          <div class="stat-chip" style="background:var(--pink);color:#fff;--rot:-1deg;--delay:1.2s"><strong>16</strong><small>Manga Arcs</small></div>
+          <div class="stat-chip" style="background:var(--lime);--rot:1.5deg;--delay:1.8s"><strong>1,028</strong><small>Pokémon</small></div>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#pokedex" class="btn-comic red">OPEN 1,028 DEX →</a>
+          <a href="#chronicle" class="btn-comic blue">CHRONICLE</a>
+          <a href="#vault" class="btn-comic white">MEDIA VAULT</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="ball-frame" id="ballFrame">
+          <div class="stage-corner tl" aria-hidden="true"></div>
+          <div class="stage-corner tr" aria-hidden="true"></div>
+          <div class="stage-corner bl" aria-hidden="true"></div>
+          <div class="stage-corner br" aria-hidden="true"></div>
+          <div class="stage-reticle left" aria-hidden="true"><span>‹</span><span class="reticle-line"></span></div>
+          <div class="stage-reticle right" aria-hidden="true"><span class="reticle-line"></span><span>›</span></div>
+
+          <div class="stage-hud-top">
+            <span class="hud-chip"><span class="live-dot"></span><span id="hudParticles">60,000 GPU PARTICLES</span></span>
+            <div style="display:flex;gap:6px;">
+              <span class="hud-chip" id="hudFps">60 FPS</span>
+            </div>
+          </div>
+
+          <canvas id="pokeballCanvas" aria-label="Interactive 60,000-particle 3D Poké Ball"></canvas>
+
+          <div class="stage-hud-bottom">
+            <span class="hint-tag">HOVER TO PEEL</span>
+            <span class="hint-tag">CLICK TO SHOCKWAVE</span>
+          </div>
+        </div>
+
+        <div class="ball-control-bar">
+          <div class="ball-controls" aria-label="Poké Ball skins">
+            <button type="button" class="skin-btn active" data-skin="poke">POKÉ</button>
+            <button type="button" class="skin-btn" data-skin="great">GREAT</button>
+            <button type="button" class="skin-btn" data-skin="ultra">ULTRA</button>
+            <button type="button" class="skin-btn" data-skin="master">MASTER</button>
+            <button type="button" class="skin-btn" data-skin="premier">PREMIER</button>
+          </div>
+          <div class="ball-controls" aria-label="Particle controls">
+            <button type="button" class="stage-btn" data-density="30000">30K</button>
+            <button type="button" class="stage-btn active" data-density="60000">60K</button>
+            <button type="button" class="stage-btn" data-density="90000">90K</button>
+            <button type="button" class="stage-btn" id="ballModeBtn">MODE: SWEEP</button>
+            <button type="button" class="stage-btn" id="ballSpinBtn">SPIN: ON</button>
+            <button type="button" class="stage-btn burst" id="ballBurstBtn">BURST!</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 02: CHRONICLE — UNIFIED TIMELINE (1996–2027) & LORE
+         ================================================================ -->
+    <section class="section-band" id="chronicle">
+      <div class="section-panel">
+        <div class="section-head">
+          <div class="section-title-box">
+            <span class="section-tag">SECTION 02 • 1996 → 2027</span>
+            <h2>CHRONICLE &amp; LORE</h2>
+          </div>
+          <p class="section-desc">
+            Switch cleanly between real-world Japanese release milestones (manga, TV anime, films &amp; 2027 slate) and canonical in-universe anime backstory myths.
+          </p>
+        </div>
+
+        <div class="subtab-bar" id="chronicleSubtabs">
+          <span class="subtab-glide" aria-hidden="true"></span>
+          <button type="button" class="subtab-btn active" data-tab="chronicleTimelinePanel">RELEASE TIMELINE</button>
+          <button type="button" class="subtab-btn" data-tab="chronicleLorePanel">IN-UNIVERSE LORE (9)</button>
+        </div>
+
+        <div class="tab-panel active" id="chronicleTimelinePanel">
+          <div class="filter-bar">
+            <button type="button" class="pill active" data-tl-filter="all">ALL</button>
+            <button type="button" class="pill" data-tl-filter="manga">MANGA</button>
+            <button type="button" class="pill" data-tl-filter="anime">ANIME</button>
+            <button type="button" class="pill" data-tl-filter="movie">FILMS</button>
+            <button type="button" class="pill" data-tl-filter="live">LIVE-ACTION</button>
+            <button type="button" class="pill" data-tl-filter="special">WEB</button>
+            <button type="button" class="pill" data-tl-filter="milestone">MILESTONES</button>
+            <button type="button" class="pill" data-tl-filter="upcoming">2027</button>
+            <span class="result-count" id="tlCount">0 ENTRIES</span>
+            <input type="search" id="tlSearch" class="search-input" placeholder="Search year, title, region…" />
+          </div>
+          <div class="timeline" id="timelineContainer"></div>
+          <div class="timeline-toggle-wrap" id="timelineToggleWrap">
+            <button type="button" class="btn-comic white" id="timelineToggleBtn">SHOW FULL TIMELINE ↓</button>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="chronicleLorePanel">
+          <div class="lore-grid" id="loreContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 03: VAULT — 25 FILMS, 18 MANGA & HEROES/LEGENDS
+         ================================================================ -->
+    <section class="section-band" id="vault">
+      <div class="section-panel">
+        <div class="section-head">
+          <div class="section-title-box">
+            <span class="section-tag" style="background:var(--pink);">SECTION 03 • ARCHIVE</span>
+            <h2>MEDIA &amp; ICON VAULT</h2>
+          </div>
+          <p class="section-desc">
+            Every animated feature (M01–M23), <em>Detective Pikachu</em> &amp; 2027's <em>Wild Card</em>, all 16 <em>Adventures</em> arcs plus pioneer comics, and flagship trainers &amp; Pokémon.
+          </p>
+        </div>
+
+        <div class="subtab-bar" id="vaultSubtabs">
+          <span class="subtab-glide" aria-hidden="true"></span>
+          <button type="button" class="subtab-btn active" data-tab="vaultMoviesPanel">25 FILMS</button>
+          <button type="button" class="subtab-btn" data-tab="vaultMangaPanel">18 MANGA</button>
+          <button type="button" class="subtab-btn" data-tab="vaultRosterPanel">HEROES &amp; ICONS</button>
+        </div>
+
+        <div class="tab-panel active" id="vaultMoviesPanel">
+          <div class="filter-bar">
+            <button type="button" class="pill active" data-mv-filter="all">ALL (25)</button>
+            <button type="button" class="pill" data-mv-filter="mainline">MAINLINE (M01–M19)</button>
+            <button type="button" class="pill" data-mv-filter="alt">ALT TRILOGY</button>
+            <button type="button" class="pill" data-mv-filter="remake">CGI / LIVE-ACTION</button>
+            <button type="button" class="pill" data-mv-filter="upcoming">2027</button>
+            <span class="result-count" id="mvCount">25 FILMS</span>
+          </div>
+          <div class="card-grid" id="movieContainer"></div>
+        </div>
+
+        <div class="tab-panel" id="vaultMangaPanel">
+          <div class="card-grid" id="mangaContainer"></div>
+        </div>
+
+        <div class="tab-panel" id="vaultRosterPanel">
+          <div class="filter-bar">
+            <button type="button" class="pill active" data-ch-filter="all">ALL</button>
+            <button type="button" class="pill" data-ch-filter="anime-hero">ANIME LEADS</button>
+            <button type="button" class="pill" data-ch-filter="manga-holder">MANGA HOLDERS</button>
+            <button type="button" class="pill" data-ch-filter="villain">VILLAINS &amp; CHAMPS</button>
+            <button type="button" class="pill" data-ch-filter="pokemon">ICONIC POKÉMON</button>
+            <span class="result-count" id="chCount">0 ENTRIES</span>
+            <input type="search" id="chSearch" class="search-input" placeholder="Search name, Dex #, region…" />
+          </div>
+          <div class="roster-grid" id="rosterContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 04: COMPLETE NATIONAL POKÉDEX (#0001 → #1028)
+         ================================================================ -->
+    <section class="section-band" id="pokedex">
+      <div class="section-panel">
+        <div class="section-head">
+          <div class="section-title-box">
+            <span class="section-tag" style="background:var(--blue);">SECTION 04 • #0001 → #1028</span>
+            <h2>COMPLETE NATIONAL POKÉDEX</h2>
+          </div>
+          <p class="section-desc">
+            All 1,025 official Pokémon pulled live from <strong>PokéAPI v2</strong> with official artwork, shiny toggle, cries, base stats &amp; entries along with the 3 Gen X starters (#1026–#1028) of 2026.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-stack">
+            <div class="filter-row">
+              <span class="filter-label">GEN</span>
+              <button type="button" class="pill active" data-gen="all">ALL (1,028)</button>
+              <button type="button" class="pill" data-gen="1">I</button>
+              <button type="button" class="pill" data-gen="2">II</button>
+              <button type="button" class="pill" data-gen="3">III</button>
+              <button type="button" class="pill" data-gen="4">IV</button>
+              <button type="button" class="pill" data-gen="5">V</button>
+              <button type="button" class="pill" data-gen="6">VI</button>
+              <button type="button" class="pill" data-gen="7">VII</button>
+              <button type="button" class="pill" data-gen="8">VIII</button>
+              <button type="button" class="pill" data-gen="9">IX</button>
+              <button type="button" class="pill" data-gen="10">X</button>
+            </div>
+            <div class="filter-row" id="typeFilterRow">
+              <span class="filter-label">TYPE</span>
+            </div>
+            <div class="filter-row" style="width:100%;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="result-count" id="dexCount">LOADING DEX…</span>
+                <select id="dexSort" class="sort-select" aria-label="Sort Pokédex">
+                  <option value="id-asc">SORT: #0001 → #1028</option>
+                  <option value="id-desc">SORT: #1028 → #0001</option>
+                  <option value="name-asc">SORT: A → Z</option>
+                  <option value="name-desc">SORT: Z → A</option>
+                </select>
+                <button type="button" class="mini-btn" id="dexRandomBtn">🎲 RANDOM</button>
+              </div>
+              <input type="search" id="dexSearch" class="search-input" placeholder="Search any of 1,028 Pokémon or #…" />
+            </div>
+          </div>
+        </div>
+
+        <div class="dex-status" id="dexStatus">
+          <span id="dexStatusText">CONNECTING TO POKÉAPI v2 FOR ALL 1,025 OFFICIAL POKÉMON…</span>
+          <button type="button" class="mini-btn" id="dexRetryBtn" style="display:none;">RETRY API</button>
+        </div>
+
+        <div class="dex-grid" id="dexGrid"></div>
+        <div class="pagination" id="dexPagination"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact Footer + Expandable Verified Sources Ledger -->
+  <footer class="site-footer">
+    <div class="footer-pill">
+      <div class="footer-top">
+        <span>POKÉCHRONICLE v2 • Unofficial fan archive (1996–2027) • Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc.</span>
+        <button type="button" class="mini-btn" id="sourcesToggleBtn" style="background:var(--yellow);color:var(--ink);">VERIFIED SOURCES ▾</button>
+      </div>
+      <div class="sources-drawer" id="sourcesDrawer">
+        <div class="sources-grid" id="sourcesContainer"></div>
+        <div class="cred-note">
+          <strong>Integrity Note:</strong> Data for <strong>#0001–#1025</strong> loads live from <strong>PokéAPI v2</strong> with official Ken Sugimori artwork from <code>PokeAPI/sprites</code> and trainer sprites from Pokémon Showdown. The three Generation X starters revealed on Pokémon Day 2026 (<strong>#1026 Browt</strong>, <strong>#1027 Pombon</strong>, <strong>#1028 Gecqua</strong>) display geometric vector badges with no invented stats or unreleased sprites.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dossier & Pokédex Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">TITLE</h3>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Zero-build classic deferred scripts (works on file:// & GitHub Pages!) -->
+  <script src="js/data/utils.js" defer></script>
+  <script src="js/data/timeline.js" defer></script>
+  <script src="js/data/lore.js" defer></script>
+  <script src="js/data/movies.js" defer></script>
+  <script src="js/data/manga.js" defer></script>
+  <script src="js/data/roster.js" defer></script>
+  <script src="js/data/sources.js" defer></script>
+  <script src="js/modules/background.js" defer></script>
+  <script src="js/modules/pokeball.js" defer></script>
+  <script src="js/modules/modal.js" defer></script>
+  <script src="js/modules/sections.js" defer></script>
+  <script src="js/modules/pokedex.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+
+</html>

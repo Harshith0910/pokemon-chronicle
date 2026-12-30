@@ -1,0 +1,65 @@
+/* ============================================================================
+   POKÉCHRONICLE v2 — KEYFRAMES, POPS & TRANSITIONS
+   ============================================================================ */
+
+@keyframes comicPopBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.28) rotate(-14deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -64%) scale(1.22) rotate(7deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -128%) scale(0.82) rotate(-5deg);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-4px) rotate(var(--rot, 0deg)); }
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 0.78; }
+  50% { transform: scale(1.38); opacity: 1; }
+}
+
+@keyframes reticleBreathe {
+  0%, 100% { opacity: 0.36; }
+  50% { opacity: 0.82; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes toastSlide {
+  0% { opacity: 0; transform: translate(-50%, 20px) scale(0.92); }
+  12% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  88% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, 14px) scale(0.95); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
